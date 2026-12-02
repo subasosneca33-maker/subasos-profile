@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        salmon: {
+                            50: '#FFF5F3',
+                            100: '#FFE8E4',
+                            200: '#FFD0C7',
+                            300: '#FFB0A2',
+                            400: '#FF8A75',
+                            500: '#FA8072',
+                            600: '#E8645A',
+                            700: '#D44E44',
+                            800: '#8B4339',
+                            900: '#5C2D25',
+                        },
+                        cream: '#FFF8F7',
+                        rosegold: '#E8A090',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection { background: #FFB0A2; color: #5C2D25; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        section[id] { scroll-margin-top: 80px; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-3deg); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes drawLine {
+            from { height: 0; }
+            to { height: 100%; }
+        }
+        @keyframes pulse-soft {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(250, 128, 114, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(250, 128, 114, 0); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes petal {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 1; }
+            25% { transform: translateY(22vh) rotate(90deg) translateX(30px); }
+            50% { transform: translateY(48vh) rotate(180deg) translateX(-20px); }
+            75% { transform: translateY(72vh) rotate(270deg) translateX(15px); }
+            100% { transform: translateY(100vh) rotate(360deg) translateX(-10px); opacity: 0; }
+        }
+
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 5s ease-in-out infinite; }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.6s ease-out forwards; }
+        .animate-slide-left { animation: slideInLeft 0.8s ease-out forwards; }
+        .animate-slide-right { animation: slideInRight 0.8s ease-out forwards; }
+        .animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+
+        .shimmer-bg {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .petal {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(ellipse at center, #FFB0A2 0%, #FFD0C7 60%, transparent 70%);
+            border-radius: 50% 0 50% 50%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        .timeline-line-animated {
+            animation: drawLine 2s ease-out forwards;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px -15px rgba(250, 128, 114, 0.3);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #FA8072;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 1px;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+        }
+        .about-img-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 1.5rem;
+            background: linear-gradient(135deg, #FFB0A2, #FA8072, #E8645A);
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .year-card {
+            position: relative;
+        }
+        .year-card::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #FA8072;
+            border: 3px solid #FFF5F3;
+            box-shadow: 0 0 0 3px #FA8072;
+            z-index: 10;
+        }
+
+        .cert-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F3 100%);
+            border: 1px solid #FFD0C7;
+        }
+        .cert-card:hover {
+            border-color: #FA8072;
+        }
+
+        .project-img-wrapper {
+            overflow: hidden;
+        }
+        .project-img-wrapper img,
+        .project-img-wrapper video {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover .project-img-wrapper img,
+        .card-hover:hover .project-img-wrapper video {
+            transform: scale(1.08);
+        }
+        .card-hover:hover .play-btn {
+            transform: scale(1.15);
+        }
+
+        .achievement-badge {
+            background: linear-gradient(135deg, #FA8072, #E8645A);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #FFD0C7, transparent);
+        }
+
+        /* Mobile nav */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .mobile-menu.open {
+            max-height: 400px;
+        }
+
+        /* Toast */
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Video Modal */
+        #videoModal {
+            animation: fadeIn 0.3s ease;
+        }
+        /* Certificate Modal */
+        #certModal {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-cream text-salmon-900 overflow-x-hidden">
+
+    <!-- Falling Petals -->
+    <div id="petals-container"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-white/60 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between py-5">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-salmon-500 flex items-center justify-center text-white font-serif font-bold text-lg group-hover:scale-110 transition-transform duration-300">N</div>
+                    <span class="font-serif font-semibold text-xl text-salmon-900">Neca</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-sm font-semibold text-salmon-800 hover:text-salmon-600 transition-colors">About</a>
+                    <a href="#projects" class="nav-link text-sm font-semibold text-salmon-800 hover:text-salmon-600 transition-colors">Projects</a>
+                    <a href="#certificates" class="nav-link text-sm font-semibold text-salmon-800 hover:text-salmon-600 transition-colors">Certificates</a>
+                    <a href="#contact" class="px-5 py-2 bg-salmon-500 text-white text-sm font-bold rounded-full hover:bg-salmon-600 transition-colors">Contact Me</a>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <button id="menuToggle" class="md:hidden w-10 h-10 rounded-xl bg-salmon-100 flex items-center justify-center text-salmon-600 hover:bg-salmon-200 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden">
+                <div class="py-4 flex flex-col gap-3 border-t border-salmon-200">
+                    <a href="#about" class="mobile-link py-2 text-sm font-semibold text-salmon-800 hover:text-salmon-500 transition-colors">About</a>
+                    <a href="#projects" class="mobile-link py-2 text-sm font-semibold text-salmon-800 hover:text-salmon-500 transition-colors">Projects</a>
+                    <a href="#certificates" class="mobile-link py-2 text-sm font-semibold text-salmon-800 hover:text-salmon-500 transition-colors">Certificates</a>
+                    <a href="#contact" class="py-2 px-5 bg-salmon-500 text-white text-sm font-bold rounded-full text-center hover:bg-salmon-600 transition-colors">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-salmon-100 via-cream to-white"></div>
+        <div class="absolute top-20 right-10 w-72 h-72 bg-salmon-200/40 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-salmon-300/20 rounded-full blur-3xl animate-float-reverse"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-salmon-100/50 rounded-full blur-3xl"></div>
+
+        <!-- Decorative elements -->
+        <div class="absolute top-32 left-20 w-4 h-4 rounded-full bg-salmon-300/60 animate-float"></div>
+        <div class="absolute top-48 right-32 w-3 h-3 rounded-full bg-salmon-400/40 animate-float-reverse"></div>
+        <div class="absolute bottom-40 left-1/3 w-5 h-5 rounded-full bg-salmon-200/50 animate-float"></div>
+
+        <div class="relative z-10 px-6 max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left: Text -->
+                <div class="text-center lg:text-left">
+                    <!-- Small label -->
+                    <div class="animate-fade-in-up inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 backdrop-blur-sm border border-salmon-200 mb-8">
+                        <div class="w-2 h-2 rounded-full bg-salmon-500 animate-pulse-soft"></div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-salmon-600">Welcome to my life</span>
+                    </div>
+
+                    <!-- Main heading -->
+                    <h1 class="animate-fade-in-up font-serif text-5xl md:text-7xl font-bold text-salmon-900 leading-[1.05] tracking-tight mb-6" style="animation-delay: 0.15s">
+                        Hi, I'm<br>
+                        <span class="bg-gradient-to-r from-salmon-500 via-salmon-600 to-salmon-700 bg-clip-text text-transparent">Neca A. Subasos</span>
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="animate-fade-in-up text-lg md:text-xl text-salmon-800/70 max-w-xl mb-10 leading-relaxed font-light" style="animation-delay: 0.3s">
+                        A passionate student, creative thinker & aspiring developer — turning ideas into beautiful experiences.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="animate-fade-in-up flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4" style="animation-delay: 0.45s">
+                        <a href="#about" class="group px-8 py-4 bg-salmon-500 text-white font-bold rounded-full hover:bg-salmon-600 transition-all duration-300 hover:shadow-xl hover:shadow-salmon-300/40 flex items-center gap-2">
+                            Know More About Me
+                            <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+                        </a>
+                        <a href="#projects" class="px-8 py-4 bg-white/80 backdrop-blur-sm text-salmon-700 font-bold rounded-full border border-salmon-200 hover:border-salmon-400 hover:bg-white transition-all duration-300 flex items-center gap-2">
+                            <i data-lucide="folder-open" class="w-4 h-4"></i>
+                            View Projects
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Image -->
+                <div class="animate-slide-right flex justify-center lg:justify-end" style="animation-delay: 0.3s">
+                    <div class="relative">
+                        <div class="w-80 h-80 md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] rounded-full overflow-hidden border-4 border-white shadow-2xl shadow-salmon-300/40 animate-float">
+                            <img src="images/prof 2.jpg" alt="Profile" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Decorative elements -->
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-salmon-200/40 rounded-full blur-xl animate-float-reverse"></div>
+                        <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-salmon-300/30 rounded-full blur-xl animate-float"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="animate-fade-in-up mt-12 flex justify-center" style="animation-delay: 0.6s">
+                <div class="flex flex-col items-center gap-2 text-salmon-400">
+                    <span class="text-xs font-semibold uppercase tracking-widest">Scroll Down</span>
+                    <div class="w-6 h-10 rounded-full border-2 border-salmon-300 flex items-start justify-center p-1.5">
+                        <div class="w-1.5 h-3 rounded-full bg-salmon-400 animate-bounce"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-24 md:py-32 relative">
+        <div class="section-divider mb-24"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="scroll-reveal text-center mb-16">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-salmon-500 mb-4">Get to know me</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-salmon-900 tracking-tight">About Me</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Side -->
+                <div class="scroll-reveal flex justify-center lg:justify-center">
+                    <div class="relative">
+                        <div class="about-img-wrapper">
+                            <img src="images/profile1.jpg" alt="About Me" class="w-96 h-[28rem] object-cover rounded-3xl shadow-xl shadow-salmon-200/50">
+                        </div>
+                        <!-- Floating card -->
+                        <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-4 shadow-lg shadow-salmon-200/30 border border-salmon-100 animate-float">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-salmon-100 flex items-center justify-center">
+                                    <i data-lucide="graduation-cap" class="w-5 h-5 text-salmon-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-salmon-500 font-medium">Currently</p>
+                                    <p class="text-sm font-bold text-salmon-900">4th Year Student</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Decorative dots -->
+                        <div class="absolute -top-4 -right-4 grid grid-cols-3 gap-2">
+                            <div class="w-2 h-2 rounded-full bg-salmon-300"></div>
+                            <div class="w-2 h-2 rounded-full bg-salmon-400"></div>
+                            <div class="w-2 h-2 rounded-full bg-salmon-300"></div>
+                            <div class="w-2 h-2 rounded-full bg-salmon-400"></div>
+                            <div class="w-2 h-2 rounded-full bg-salmon-300"></div>
+                            <div class="w-2 h-2 rounded-full bg-salmon-400"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="scroll-reveal">
+                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-salmon-900 mb-6 leading-snug">
+                        A curious soul who loves to <span class="text-salmon-500 italic">learn, create</span> and <span class="text-salmon-500 italic">inspire</span>
+                    </h3>
+                    <div class="space-y-4 text-salmon-800/70 leading-relaxed text-justify">
+                        <p>
+                            I am an Information Technology student who is interested in web development and learning new technologies. During my college journey, I have learned basic skills in HTML, CSS, JavaScript, Python, databases, and IoT. I am still learning and developing my knowledge as I continue my journey in IT.
+                        </p>
+                    </div>
+
+                    <!-- Quick Info -->
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-salmon-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-salmon-500"></i>
+                            </div>
+                            <span class="text-sm text-salmon-700 font-medium">Upper Carmen, Cagayan De Oro City</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-salmon-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="book-open" class="w-4 h-4 text-salmon-500"></i>
+                            </div>
+                            <span class="text-sm text-salmon-700 font-medium">Bachelor of Science in Information Technology</span>
+                        </div>
+                        
+                    <!-- Skills tags -->
+                    <div class="mt-8 flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-salmon-100 text-salmon-700 text-xs font-semibold rounded-full">HTML/CSS</span>
+                        <span class="px-3 py-1.5 bg-salmon-100 text-salmon-700 text-xs font-semibold rounded-full">JavaScript</span>
+                        <span class="px-3 py-1.5 bg-salmon-100 text-salmon-700 text-xs font-semibold rounded-full">Python</span>                    
+                    </div>
+
+                    <!-- Soft Skills tags -->
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-white text-salmon-600 text-xs font-semibold rounded-full border border-salmon-200">Creativity</span>
+                        <span class="px-3 py-1.5 bg-white text-salmon-600 text-xs font-semibold rounded-full border border-salmon-200">Problem Solving</span>
+                        <span class="px-3 py-1.5 bg-white text-salmon-600 text-xs font-semibold rounded-full border border-salmon-200">Teamwork</span>
+                        <span class="px-3 py-1.5 bg-white text-salmon-600 text-xs font-semibold rounded-full border border-salmon-200">Adaptability</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 md:py-32 relative">
+        <div class="section-divider mb-24"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="scroll-reveal text-center mb-16">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-salmon-500 mb-4">What I've built</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-salmon-900 tracking-tight mb-4">My Projects</h2>
+                <p class="text-salmon-700/60 max-w-xl mx-auto">A collection of projects that showcase my skills, creativity, and growth as a developer.</p>
+            </div>
+
+            <!-- Project Filter -->
+            <div class="scroll-reveal flex flex-wrap justify-center gap-3 mb-12">
+                <button class="project-filter active px-5 py-2 rounded-full text-sm font-semibold bg-salmon-500 text-white transition-all duration-300" data-filter="all">All</button>
+                <button class="project-filter px-5 py-2 rounded-full text-sm font-semibold bg-salmon-100 text-salmon-700 hover:bg-salmon-200 transition-all duration-300" data-filter="firstyear">1st year</button>
+                <button class="project-filter px-5 py-2 rounded-full text-sm font-semibold bg-salmon-100 text-salmon-700 hover:bg-salmon-200 transition-all duration-300" data-filter="secondyear">2nd year</button>
+                <button class="project-filter px-5 py-2 rounded-full text-sm font-semibold bg-salmon-100 text-salmon-700 hover:bg-salmon-200 transition-all duration-300" data-filter="thirdyear">3rd year</button>
+                <button class="project-filter px-5 py-2 rounded-full text-sm font-semibold bg-salmon-100 text-salmon-700 hover:bg-salmon-200 transition-all duration-300" data-filter="fourthyear">4th year</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projectsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- ===== 1ST YEAR JOURNEY - IMAGE 1 ===== -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="firstyear" onclick="openJourneyModal('images/1st year journey/f1.png', 'First Year Memory', 'Usa sa akong mga panumduman sa unang tuig sa kolehiyo.', 'Memories', '1st Year')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/1st year journey/f1.png" alt="1st Year Journey" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">1st Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Invitation Card</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">Creation of invitation card.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Keyboarding</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 1ST YEAR JOURNEY - IMAGE 2 ===== -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="firstyear" style="transition-delay: 0.1s" onclick="openJourneyModal('images/1st year journey/f2.png', 'First Year Milestone', 'Usa ka milestone gikan sa akong unang tuig.', 'Milestones', '1st Year')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/1st year journey/f2.png" alt="1st Year Journey" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">1st Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Business Logo</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">Creation of business logo .</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Keyboarding</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2nd Year - Journey Gallery -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="secondyear" style="transition-delay: 0.2s" onclick="openImageModal()">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/2nd year journey/s4.png" alt="2nd Year Journey" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="images" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">2nd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Online Restaurant Reservation System</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">A web application for reserving tables at restaurants.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Object Oriented Programming</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-salmon-500 hover:text-salmon-700 transition-colors cursor-pointer">
+                                <i data-lucide="images" class="w-3.5 h-3.5"></i> View Gallery
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4th Year - Journey Image -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="fourthyear" style="transition-delay: 0.3s" onclick="openJourneyModal('images/4th year journey/huhu.png', '4th Year Journey', 'A special memory from my fourth year journey.', 'Memories', '4th Year')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/4th year journey/huhu.png" alt="4th Year Journey" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">4th Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">4th Year Journey</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">A special memory from my fourth year journey.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Memories</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4th Year - Journey Image 2 -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="fourthyear" style="transition-delay: 0.4s" onclick="openJourneyModal('images/4th year journey/hihi.png', '4th Year Journey Memory', 'Another special memory from my fourth year journey.', 'Memories', '4th Year')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/4th year journey/hihi.png" alt="4th Year Journey Memory" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">4th Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">4th Year Journey Memory</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">Another special memory from my fourth year journey.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Memories</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Film 1 -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" onclick="openModal('videos/first movie trailer.mp4', 'First Movie Trailer', 'A short film trailer showcasing cinematic storytelling and creative editing.')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <video src="videos/first movie trailer.mp4" class="w-full h-full object-cover" muted preload="metadata"></video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 text-salmon-600 ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Sa Likod ng Ngiti Trailer</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">A short film trailer showcasing cinematic storytelling and creative editing.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-salmon-500 hover:text-salmon-700 transition-colors cursor-pointer">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Watch Now
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Film 2 -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.1s" onclick="openModal('videos/First movie film- sa likod ng ngiti.mp4', 'Sa Likod ng Ngiti', 'A heartfelt film exploring emotions and storytelling through visual narrative.')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <video src="videos/First movie film- sa likod ng ngiti.mp4" class="w-full h-full object-cover" muted preload="metadata"></video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 text-salmon-600 ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Sa Likod ng Ngiti Short Film</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">A heartfelt film exploring emotions and storytelling through visual narrative.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-salmon-500 hover:text-salmon-700 transition-colors cursor-pointer">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Watch Now
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Replaying You -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.5s" onclick="openModal('videos/Replaying you.mp4', 'Replaying You', 'A creative video project exploring storytelling through visual media.')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <video src="videos/Replaying you.mp4" class="w-full h-full object-cover" muted preload="metadata"></video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 text-salmon-600 ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Replaying You Short Film</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">A creative video project exploring storytelling through visual media.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-salmon-500 hover:text-salmon-700 transition-colors cursor-pointer">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Watch Now
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Replaying You Trailer -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.6s" onclick="openModal('videos/Replaying you trailer.mp4', 'Replaying You Trailer', 'An official trailer for the short film Replaying You, showcasing its story and visuals.')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <video src="videos/replaying you trailer.mp4" class="w-full h-full object-cover" muted preload="metadata"></video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 text-salmon-600 ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Replaying You Trailer</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">An official trailer for the short film Replaying You, showcasing its story and visuals.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Trailer</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-salmon-500 hover:text-salmon-700 transition-colors cursor-pointer">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Watch Now
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Family Logo -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.1s" onclick="openJourneyModal('images/3rd year journey/FAMILY LOGO.png', 'Family Logo', 'A custom family logo design created as part of a branding project.', 'Branding', 'Design')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/3rd year journey/FAMILY LOGO.png" alt="Family Logo" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Family Logo</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">A custom family logo design created as part of a branding project.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Personal Logo -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.2s" onclick="openJourneyModal('images/3rd year journey/personal LOGO.png', 'Personal Logo', 'A personal branding logo reflecting identity and creative style.', 'Branding', 'Identity')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/3rd year journey/personal LOGO.png" alt="Personal Logo" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Personal Logo</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">A personal branding logo reflecting identity and creative style.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Film 1 Poster -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.3s" onclick="openJourneyModal('images/3rd year journey/film 1 poster.jpg', 'Sa Likod ng Ngiti - Film Poster', 'Movie poster design for the short film Sa Likod ng Ngiti.', 'Poster', 'Film')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/3rd year journey/film 1 poster.jpg" alt="Film 1 Poster" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Sa Likod ng Ngiti - Film Poster</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">Movie poster design for the short film "Sa Likod ng Ngiti".</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Poster</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Film 2 Poster -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.4s" onclick="openJourneyModal('images/3rd year journey/film 2 poster.png', 'Sa Likod ng Ngiti - Film 2 Poster', 'Alternative poster design for the short film project.', 'Poster', 'Film')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/3rd year journey/film 2 poster.png" alt="Film 2 Poster" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Replaying you - Film 2 Poster</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">poster design for replaying you short film.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Poster</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Certificate 1 -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.5s" onclick="openJourneyModal('images/3rd year journey/1certificate.png', 'Certificate of Completion', 'Certificate earned for completing a 3rd year course project.', 'Certificate', 'Achievement')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/3rd year journey/1certificate.png" alt="Certificate" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">creation of certificate</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">Certificate created in multimedia subject</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Certificate 2 -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.6s" onclick="openJourneyModal('images/3rd year journey/2certificate.png', 'Certificate of Participation', 'Certificate earned for participating in a 3rd year academic event.', 'Certificate', 'Participation')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <img src="images/3rd year journey/2certificate.png" alt="Certificate" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="maximize-2" class="w-6 h-6 text-salmon-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">creation of certificate</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">Certificate created in multimedia subject.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Multimedia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Year - Gym Membership System -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.2s" onclick="openModal('videos/Gym Membership system.mp4', 'Gym Membership System', 'A system project for managing gym memberships, tracking members, and handling transactions.')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <video src="videos/Gym Membership system.mp4" class="w-full h-full object-cover" muted preload="metadata"></video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 text-salmon-600 ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Gym Membership Attendance Tracking and Weight Monitoring System</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">A system project for managing gym memberships, tracking members, and handling transactions.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Internet of Things</span>
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Database</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-salmon-500 hover:text-salmon-700 transition-colors cursor-pointer">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Watch Now
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- 3rd Year - IOT Documentation -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.4s" onclick="openModal('videos/IOT DOCUMENTATION.mov', 'IOT Documentation', 'Documentation video showcasing IoT project implementation and system overview.')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <video src="videos/IOT DOCUMENTATION.mov" class="w-full h-full object-cover" muted preload="metadata"></video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 text-salmon-600 ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">IOT Documentation</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">Documentation video showcasing IoT project implementation and system overview.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Internet of Things</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-salmon-500 hover:text-salmon-700 transition-colors cursor-pointer">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Watch Now
+                            </span>
+                        </div>
+                    </div>
+                </div> 
+
+
+                <!-- 3rd Year - Salon Ngets -->
+                <div class="scroll-reveal project-card card-hover bg-white rounded-2xl overflow-hidden border border-salmon-100" data-category="thirdyear" style="transition-delay: 0.3s" onclick="openModal('videos/salon ngets.mp4', 'Salon Ngets', 'A system project for managing salon appointments, services, and customer records.')">
+                    <div class="project-img-wrapper h-52 relative cursor-pointer group">
+                        <video src="videos/salon ngets.mp4" class="w-full h-full object-cover" muted preload="metadata"></video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="play-btn w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg transition-transform duration-300">
+                                <i data-lucide="play" class="w-6 h-6 text-salmon-600 ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-salmon-700 text-[10px] font-bold rounded-full uppercase tracking-wider">3rd Year</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-lg font-bold text-salmon-900 mb-2">Salon Management System</h3>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mb-4">A system project for managing salon appointments, services, and customer records.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">Quantitative Research</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1.5 text-xs font-bold text-salmon-500 hover:text-salmon-700 transition-colors cursor-pointer">
+                                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i> Watch Now
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                
+
+            <!-- Video Modal -->
+            <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+                <div class="relative bg-white rounded-2xl overflow-hidden max-w-4xl w-full max-h-[90vh] shadow-2xl">
+                    <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors shadow-lg">
+                        <i data-lucide="x" class="w-5 h-5 text-salmon-900"></i>
+                    </button>
+                    <div class="relative">
+                        <video id="modalVideo" class="w-full aspect-video object-cover" controls></video>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="modalTitle" class="font-serif text-xl font-bold text-salmon-900 mb-2"></h3>
+                        <p id="modalDesc" class="text-sm text-salmon-700/60 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Gallery Modal -->
+            <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+                <div class="relative bg-white rounded-2xl overflow-hidden max-w-4xl w-full max-h-[90vh] shadow-2xl">
+                    <button onclick="closeImageModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors shadow-lg">
+                        <i data-lucide="x" class="w-5 h-5 text-salmon-900"></i>
+                    </button>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-salmon-900 mb-4">2nd Year Journey</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-h-[70vh] overflow-y-auto pr-2">
+                            <div class="rounded-xl overflow-hidden border border-salmon-100 cursor-pointer" onclick="openJourneyModal('images/2nd year journey/2.png', '2nd Year Journey', 'A snapshot from my second year system project.', 'Memories', '2nd Year')">
+                                <img src="images/2nd year journey/2.png" alt="2nd Year Memory" class="w-full h-40 object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-salmon-100 cursor-pointer" onclick="openJourneyModal('images/2nd year journey/s1.png', '2nd Year Journey', 'A snapshot from my second year system project.', 'Memories', '2nd Year')">
+                                <img src="images/2nd year journey/s1.png" alt="2nd Year Memory" class="w-full h-40 object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-salmon-100 cursor-pointer" onclick="openJourneyModal('images/2nd year journey/s3.png', '2nd Year Journey', 'A snapshot from my second year system project.', 'Memories', '2nd Year')">
+                                <img src="images/2nd year journey/s3.png" alt="2nd Year Memory" class="w-full h-40 object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-salmon-100 cursor-pointer" onclick="openJourneyModal('images/2nd year journey/s5.png', '2nd Year Journey', 'A snapshot from my second year system project.', 'Memories', '2nd Year')">
+                                <img src="images/2nd year journey/s5.png" alt="2nd Year Memory" class="w-full h-40 object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-salmon-100 cursor-pointer" onclick="openJourneyModal('images/2nd year journey/s6.png', '2nd Year Journey', 'A snapshot from my second year system project.', 'Memories', '2nd Year')">
+                                <img src="images/2nd year journey/s6.png" alt="2nd Year Memory" class="w-full h-40 object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-salmon-100 cursor-pointer" onclick="openJourneyModal('images/2nd year journey/s4.png', '2nd Year Journey', 'A snapshot from my second year system project.', 'Memories', '2nd Year')">
+                                <img src="images/2nd year journey/s4.png" alt="2nd Year Memory" class="w-full h-40 object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-salmon-100 cursor-pointer" onclick="openJourneyModal('images/2nd year journey/s7.png', '2nd Year Journey', 'A snapshot from my second year system project.', 'Memories', '2nd Year')">
+                                <img src="images/2nd year journey/s7.png" alt="2nd Year Memory" class="w-full h-40 object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-salmon-100 cursor-pointer" onclick="openJourneyModal('images/2nd year journey/s8.png', '2nd Year Journey', 'A snapshot from my second year system project.', 'Memories', '2nd Year')">
+                                <img src="images/2nd year journey/s8.png" alt="2nd Year Memory" class="w-full h-40 object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                        </div>
+                        <p class="text-sm text-salmon-700/60 leading-relaxed mt-4">A collection of memories and milestones from my second year in college.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="py-24 md:py-32 relative">
+        <div class="section-divider mb-24"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="scroll-reveal text-center mb-16">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-salmon-500 mb-4">Proof of learning</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-salmon-900 tracking-tight mb-4">Certificates & Awards</h2>
+                <p class="text-salmon-700/60 max-w-xl mx-auto">Certificates from recognized platforms and institutions that validate my skills and knowledge.</p>
+            </div>
+
+            <!-- Certificate Filters -->
+            <div class="scroll-reveal flex flex-wrap justify-center gap-3 mb-12" aria-label="Filter certificates">
+                <button type="button" class="certificate-filter px-5 py-2 rounded-full text-sm font-semibold bg-salmon-500 text-white transition-all duration-300" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="certificate-filter px-5 py-2 rounded-full text-sm font-semibold bg-salmon-100 text-salmon-700 hover:bg-salmon-200 transition-all duration-300" data-filter="sports" aria-pressed="false">Sports Awards</button>
+                <button type="button" class="certificate-filter px-5 py-2 rounded-full text-sm font-semibold bg-salmon-100 text-salmon-700 hover:bg-salmon-200 transition-all duration-300" data-filter="academic" aria-pressed="false">Academic Awards</button>
+                <button type="button" class="certificate-filter px-5 py-2 rounded-full text-sm font-semibold bg-salmon-100 text-salmon-700 hover:bg-salmon-200 transition-all duration-300" data-filter="seminars" aria-pressed="false">Seminars</button>
+            </div>
+
+            <!-- Certificates Grid -->
+            <div id="certificatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cert 1 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" onclick="openCertModal('certificates/1.jpg', 'Certificate 1', 'Awarded a Certificate of Recognition for securing 3rd Place in a badminton competition, recognizing dedication, teamwork, and outstanding performance.')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/1.jpg" alt="Certificate 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Badminton 3rd Placer</h3>
+                        <p class="text-xs text-salmon-700/50">Awarded a Certificate of Recognition for securing 3rd Place in a badminton competition, recognizing dedication, teamwork, and outstanding performance.</p>
+                    </div>
+                </div>
+
+
+                <!-- Cert 2 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.05s" onclick="openCertModal('certificates/6.jpg', 'Certificate 6', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/6.jpg" alt="Certificate 6" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 2</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+
+                <!-- Cert 3 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.1s" onclick="openCertModal('certificates/10.jpg', 'Certificate 10', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/10.jpg" alt="Certificate 10" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 3</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+
+                <!-- Cert 4 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.1s" onclick="openCertModal('certificates/7.jpg', 'Certificate 7', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/7.jpg" alt="Certificate 7" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 4</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+
+                <!-- Cert 5 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.05s" onclick="openCertModal('certificates/2.jpg', 'Certificate 2', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/2.jpg" alt="Certificate 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate of Attendance</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 6 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.1s" onclick="openCertModal('certificates/3.jpg', 'Certificate 3', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/3.jpg" alt="Certificate 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 6</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 7 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.15s" onclick="openCertModal('certificates/4.jpg', 'Certificate 4', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/4.jpg" alt="Certificate 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 7</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 8 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" onclick="openCertModal('certificates/5.jpg', 'Certificate 5', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/5.jpg" alt="Certificate 5" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 8</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+
+                <!-- Cert 9 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" onclick="openCertModal('certificates/8.jpg', 'Certificate 8', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/8.jpg" alt="Certificate 8" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 9</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 10 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.05s" onclick="openCertModal('certificates/9.jpg', 'Certificate 9', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/9.jpg" alt="Certificate 9" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 10</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+
+
+                <!-- Cert 11 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.05s" onclick="openCertModal('certificates/13.jpg', 'Certificate 13', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/13.jpg" alt="Certificate 13" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 11</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 12 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.1s" onclick="openCertModal('certificates/14.jpg', 'Certificate 14', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/14.jpg" alt="Certificate 14" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 12</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 13 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.15s" onclick="openCertModal('certificates/15.jpg', 'Certificate 15', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/15.jpg" alt="Certificate 15" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 13</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 14 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" onclick="openCertModal('certificates/16.jpg', 'Certificate 16', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/16.jpg" alt="Certificate 16" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 14</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 15 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.05s" onclick="openCertModal('certificates/17.jpg', 'Certificate 17', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/17.jpg" alt="Certificate 17" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 15</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 16 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.1s" onclick="openCertModal('certificates/18.jpg', 'Certificate 18', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/18.jpg" alt="Certificate 18" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 16</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+
+                <!-- Cert 17 -->
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" style="transition-delay: 0.15s" onclick="openCertModal('certificates/19.jpg', 'Certificate 19', 'Description coming soon')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/19.jpg" alt="Certificate 19" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Certificate 17</h3>
+                        <p class="text-xs text-salmon-700/50">Description coming soon</p>
+                    </div>
+                </div>
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" onclick="openCertModal('certificates/11.jpg', 'Badminton 1st Place', 'First-place badminton champions at the BSIT Assembly Tech-Athlon 2026.')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/11.jpg" alt="Badminton first-place championship award" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Badminton 1st Place</h3>
+                        <p class="text-xs text-salmon-700/50">First-place badminton champions at the BSIT Assembly Tech-Athlon 2026.</p>
+                    </div>
+                </div>
+                <div class="scroll-reveal cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer" onclick="openCertModal('certificates/12.jpg', 'Best Cinematography', 'Recognition for camera work and visual storytelling at SineMulat 2026.')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="certificates/12.jpg" alt="Best Cinematography award" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-salmon-900 mb-1 text-sm">Best Cinematography</h3>
+                        <p class="text-xs text-salmon-700/50">Recognition for camera work and visual storytelling at SineMulat 2026.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificate Image Modal -->
+            <div id="certModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+                <div class="relative bg-white rounded-2xl overflow-hidden max-w-3xl w-full max-h-[90vh] shadow-2xl">
+                    <button onclick="closeCertModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors shadow-lg">
+                        <i data-lucide="x" class="w-5 h-5 text-salmon-900"></i>
+                    </button>
+                    <div class="relative bg-salmon-50 pt-14 px-4 pb-4">
+                        <img id="certModalImg" class="w-full object-contain max-h-[68vh] rounded-lg" src="" alt="Certificate">
+                    </div>
+                    <div class="p-6">
+                        <h3 id="certModalTitle" class="font-serif text-xl font-bold text-salmon-900 mb-2"></h3>
+                        <p id="certModalDesc" class="text-sm text-salmon-700/60 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3rd Year Journey Image Modal -->
+    <div id="journeyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="relative bg-white rounded-2xl overflow-hidden max-w-3xl w-full max-h-[90vh] shadow-2xl">
+            <button onclick="closeJourneyModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center hover:bg-white transition-colors shadow-lg">
+                <i data-lucide="x" class="w-5 h-5 text-salmon-900"></i>
+            </button>
+            <div class="relative bg-salmon-50 pt-14 px-4 pb-4">
+                <img id="journeyModalImg" class="w-full object-contain max-h-[65vh] rounded-lg" src="" alt="Project Image">
+            </div>
+            <div class="p-6">
+                <h3 id="journeyModalTitle" class="font-serif text-xl font-bold text-salmon-900 mb-2"></h3>
+                <p id="journeyModalDesc" class="text-sm text-salmon-700/60 leading-relaxed mb-3"></p>
+                <div id="journeyModalTags" class="flex flex-wrap gap-1.5"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 md:py-32 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-salmon-50 via-white to-salmon-50/30"></div>
+        <div class="absolute top-20 left-20 w-64 h-64 bg-salmon-200/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-20 w-80 h-80 bg-salmon-100/40 rounded-full blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="scroll-reveal text-center mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-salmon-500 mb-4">Let's connect</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-salmon-900 tracking-tight mb-4">Get In Touch</h2>
+                <p class="text-salmon-700/60 max-w-lg mx-auto">I'd love to hear from you! Whether it's about a project, collaboration, or just a friendly chat — feel free to reach out.</p>
+            </div>
+
+            <!-- Contact Form -->
+            <form id="contactForm" class="space-y-5">
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-salmon-600 mb-2">Your Name</label>
+                            <input type="text" placeholder="John Doe" class="w-full px-5 py-3.5 bg-white border border-salmon-200 rounded-xl text-salmon-900 text-sm placeholder-salmon-400 focus:outline-none focus:ring-2 focus:ring-salmon-400 focus:border-transparent transition-all" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-salmon-600 mb-2">Your Email</label>
+                            <input type="email" placeholder="john@example.com" class="w-full px-5 py-3.5 bg-white border border-salmon-200 rounded-xl text-salmon-900 text-sm placeholder-salmon-400 focus:outline-none focus:ring-2 focus:ring-salmon-400 focus:border-transparent transition-all" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-salmon-600 mb-2">Subject</label>
+                        <input type="text" placeholder="Let's work together!" class="w-full px-5 py-3.5 bg-white border border-salmon-200 rounded-xl text-salmon-900 text-sm placeholder-salmon-400 focus:outline-none focus:ring-2 focus:ring-salmon-400 focus:border-transparent transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-salmon-600 mb-2">Message</label>
+                        <textarea rows="5" placeholder="Tell me about your project or just say hi..." class="w-full px-5 py-3.5 bg-white border border-salmon-200 rounded-xl text-salmon-900 text-sm placeholder-salmon-400 focus:outline-none focus:ring-2 focus:ring-salmon-400 focus:border-transparent transition-all resize-none" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="px-8 py-4 bg-salmon-500 text-white font-bold rounded-full hover:bg-salmon-600 transition-all duration-300 hover:shadow-xl hover:shadow-salmon-300/40 inline-flex items-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+
+            <!-- Social Links -->
+            <div class="mt-10 pt-8 border-t border-salmon-100 flex flex-col items-center gap-4">
+                    <p class="text-sm font-semibold text-salmon-700/60">Or find me on</p>
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="w-11 h-11 rounded-xl bg-salmon-100 flex items-center justify-center text-salmon-600 hover:bg-salmon-500 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl bg-salmon-100 flex items-center justify-center text-salmon-600 hover:bg-salmon-500 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl bg-salmon-100 flex items-center justify-center text-salmon-600 hover:bg-salmon-500 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl bg-salmon-100 flex items-center justify-center text-salmon-600 hover:bg-salmon-500 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="mailto:subasosneca33@gmail.com" class="w-11 h-11 rounded-xl bg-salmon-100 flex items-center justify-center text-salmon-600 hover:bg-salmon-500 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-salmon-900 text-white py-12 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-salmon-900 via-salmon-800 to-salmon-900"></div>
+        <div class="absolute top-0 left-1/4 w-64 h-64 bg-salmon-700/20 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-salmon-500 flex items-center justify-center text-white font-serif font-bold text-lg">N</div>
+                    <span class="font-serif font-semibold text-lg">Neca</span>
+                </div>
+                <p class="text-salmon-300 text-sm text-center">Made with 💕 and lots of coffee. © 2026 All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-salmon-300 hover:text-white transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-salmon-300 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-salmon-300 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-salmon-300 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-salmon-500 text-white shadow-lg shadow-salmon-300/40 flex items-center justify-center hover:bg-salmon-600 transition-all duration-300 z-50 opacity-0 translate-y-4 pointer-events-none">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-salmon-900 text-white rounded-full shadow-xl flex items-center gap-2 text-sm font-semibold">
+        <i data-lucide="check-circle" class="w-4 h-4 text-salmon-300"></i>
+        <span>Message sent successfully! 💕</span>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 80) {
+                navbar.classList.add('bg-white/95', 'backdrop-blur-xl', 'shadow-sm', 'shadow-salmon-100/50', 'border-b', 'border-salmon-100');
+                navbar.classList.remove('bg-white/60', 'backdrop-blur-sm');
+            } else {
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-xl', 'shadow-sm', 'shadow-salmon-100/50', 'border-b', 'border-salmon-100');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // ===== MOBILE MENU =====
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open');
+            menuToggle.innerHTML = menuOpen
+                ? '<i data-lucide="x" class="w-5 h-5"></i>'
+                : '<i data-lucide="menu" class="w-5 h-5"></i>';
+            lucide.createIcons();
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // ===== ACTIVE NAV LINK =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== SCROLL REVEAL =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    let count = 0;
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+
+                    const updateCounter = () => {
+                        count += increment;
+                        if (count < target) {
+                            counter.textContent = Math.ceil(count) + '+';
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target + '+';
+                        }
+                    };
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+        // ===== PROJECT FILTER =====
+        const filterButtons = document.querySelectorAll('.project-filter');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active state
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-salmon-500', 'text-white');
+                    btn.classList.add('bg-salmon-100', 'text-salmon-700');
+                });
+                button.classList.remove('bg-salmon-100', 'text-salmon-700');
+                button.classList.add('bg-salmon-500', 'text-white');
+
+                const filter = button.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.transition = 'all 0.4s ease';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.transition = 'all 0.3s ease';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 600) {
+                backToTop.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== CONTACT FORM =====
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Show toast
+            toast.classList.add('show');
+
+            // Reset form
+            contactForm.reset();
+
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        });
+
+        // ===== VIDEO MODAL =====
+        function openModal(videoSrc, title, description) {
+            const modal = document.getElementById('videoModal');
+            const modalVideo = document.getElementById('modalVideo');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+
+            modalVideo.src = videoSrc;
+            modalTitle.textContent = title;
+            modalDesc.textContent = description;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('videoModal');
+            const modalVideo = document.getElementById('modalVideo');
+
+            modalVideo.pause();
+            modalVideo.src = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('videoModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeCertModal();
+                closeImageModal();
+                closeJourneyModal();
+            }
+        });
+
+        // ===== CERTIFICATE CATEGORIES =====
+        const certificateDetails = {
+            '1.jpg': { category: 'sports', label: 'SPORTS AWARD', title: 'Badminton 3rd Placer', description: 'Certificate of Recognition for securing 3rd place in the Badminton Mix Double League during IT Days 2025.' },
+            '2.jpg': { category: 'seminars', label: 'SEMINAR', title: 'Code Your Finances', description: 'Certificate of Attendance for active participation in the IT Assembly Seminar Code Your Finances: Building Financial Health for Future IT Professionals.' },
+            '3.jpg': { category: 'seminars', label: 'SEMINAR', title: 'Fit to Code', description: 'Certificate of Attendance for active participation in the IT Assembly Seminar Fit to Code: The Role of Physical Health in IT Productivity and Career Longevity.' },
+            '4.jpg': { category: 'seminars', label: 'SEMINAR', title: 'Digital Communication Netiquette', description: 'Certificate of Participation in the seminar on Digital Communication Netiquette.' },
+            '5.jpg': { category: 'seminars', label: 'SEMINAR', title: 'Cybersecurity in the Online World', description: 'Certificate of Participation in the seminar on Cybersecurity in Navigating the Online World.' },
+            '6.jpg': { category: 'sports', label: 'SPORTS AWARD', title: 'Badminton Mix Champion', description: 'Certificate of Recognition for becoming champion in the Badminton Mix competition during IT Days 2026.' },
+            '7.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Project Presentation Recognition', description: 'Certificate of Recognition for valuable contribution and presentation of the GUI Output: Restaurant Reservation System at the BSIT Assembly The Public Viewing in 2025.' },
+            '8.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Most Inspiring Film', description: 'Awarded Most Inspiring Film at the SineMulat Film Fest 2026.' },
+            '9.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Most Emotional Film', description: 'Awarded Most Emotional Film at the SineMulat Film Fest 2026.' },
+            '10.jpg': { category: 'sports', label: 'SPORTS AWARD', title: 'Badminton 1st Place', description: 'Certificate recognizing first place in badminton at the BSIT Assembly Tech-Athlon 2026.' },
+            '11.jpg': { category: 'sports', label: 'SPORTS AWARD', title: 'Badminton 1st Place', description: 'Certificate recognizing first place in badminton at the BSIT Assembly Tech-Athlon 2026.' },
+            '12.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Best Cinematography', description: 'Awarded Best Cinematography at the SineMulat Film Fest 2026 for camera work, framing, composition, and visual storytelling.' },
+            '13.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Best Cinematography', description: 'Awarded Best Cinematography at the SineMulat Film Fest 2026 for camera work, framing, composition, and visual storytelling.' },
+            '14.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Most Original Story', description: 'Awarded Most Original Story at the SineMulat Film Fest 2026 for creativity and originality in storytelling.' },
+            '15.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Best Movie Poster Design', description: 'Awarded Best Movie Poster Design at the SineMulat Film Fest 2026 for creativity and effective representation of the film.' },
+            '16.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Best Film Editing', description: 'Awarded Best Film Editing at the SineMulat Film Fest 2026 for pacing, transitions, and scene construction.' },
+            '17.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Best Plot Twist', description: 'Awarded Best Plot Twist at the SineMulat Film Fest 2026 for a surprising and well-executed story turn.' },
+            '18.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Best Theme Song', description: 'Awarded Best Theme Song at the SineMulat Film Fest 2026 for musical creativity and contribution to the film.' },
+            '19.jpg': { category: 'academic', label: 'ACADEMIC AWARD', title: 'Best Actress', description: 'Awarded Best Actress at the SineMulat Film Fest 2026 for an outstanding performance and character portrayal.' },
+            '20.jpg': { category: 'seminars', label: 'SEMINAR', title: 'System Testing and Evaluation Seminar-Workshop', description: 'Certificate of Participation for completing the System Testing and Evaluation Seminar-Workshop on September 24, 2026.' },
+            '21.jpg': { category: 'seminars', label: 'SEMINAR', title: 'Future: Cybersecurity Awareness, Data Privacy, and Digital Responsibility', description: 'Certificate of Attendance for active participation in the IT Assembly Seminar on cybersecurity awareness, data privacy, and digital responsibility for future IT professionals.' },
+            '22.jpg': { category: 'seminars', label: 'SEMINAR', title: 'Building an IT Career in the Age of Artificial Intelligence', description: 'Certificate of Attendance for active participation in the IT Assembly Seminar Building an IT Career in the Age of Artificial Intelligence.' }
+        };
+
+        const certificatesGrid = document.getElementById('certificatesGrid');
+        Object.entries(certificateDetails).forEach(([imageName, details]) => {
+            const imagePath = `certificates/${imageName}`;
+            const alreadyIncluded = Array.from(certificatesGrid.querySelectorAll('.cert-card img'))
+                .some(image => image.getAttribute('src') === imagePath);
+            if (alreadyIncluded) {
+                return;
+            }
+
+            const card = document.createElement('div');
+            card.className = 'scroll-reveal revealed cert-card card-hover rounded-2xl overflow-hidden text-center group cursor-pointer';
+            card.dataset.category = details.category;
+
+            const imageWrapper = document.createElement('div');
+            imageWrapper.className = 'relative h-48 overflow-hidden';
+            const image = document.createElement('img');
+            image.src = imagePath;
+            image.alt = details.title;
+            image.className = 'w-full h-full object-cover group-hover:scale-110 transition-transform duration-500';
+            imageWrapper.appendChild(image);
+
+            const cardContent = document.createElement('div');
+            cardContent.className = 'p-4';
+            const title = document.createElement('h3');
+            title.className = 'font-serif font-bold text-salmon-900 mb-1 text-sm';
+            title.textContent = details.title;
+            const description = document.createElement('p');
+            description.className = 'text-xs text-salmon-700/50';
+            description.textContent = details.description;
+            cardContent.append(title, description);
+            card.append(imageWrapper, cardContent);
+            card.addEventListener('click', () => openCertModal(imagePath, details.title, details.description));
+            certificatesGrid.appendChild(card);
+        });
+
+        const certificateCards = Array.from(certificatesGrid.querySelectorAll('.cert-card'));
+        const categoryOrder = { sports: 0, academic: 1, seminars: 2 };
+
+        certificateCards.forEach(card => {
+            const imageName = card.querySelector('img').getAttribute('src').split('/').pop();
+            const details = certificateDetails[imageName];
+            if (!details) {
+                throw new Error(`Missing certificate category for ${imageName}`);
+            }
+
+            card.dataset.category = details.category;
+            card.querySelector('h3').textContent = details.title;
+            card.querySelector('p').textContent = details.description;
+
+            const badge = document.createElement('span');
+            badge.className = 'inline-flex mb-2 px-2.5 py-1 rounded-full bg-salmon-100 text-salmon-700 text-[10px] font-bold uppercase tracking-wider';
+            badge.textContent = details.label;
+            card.querySelector('.p-4').prepend(badge);
+        });
+
+        certificateCards
+            .sort((first, second) => {
+                const firstName = first.querySelector('img').getAttribute('src').split('/').pop();
+                const secondName = second.querySelector('img').getAttribute('src').split('/').pop();
+                const categoryDifference = categoryOrder[certificateDetails[firstName].category] - categoryOrder[certificateDetails[secondName].category];
+                return categoryDifference || Number.parseInt(firstName, 10) - Number.parseInt(secondName, 10);
+            })
+            .forEach(card => certificatesGrid.appendChild(card));
+
+        document.querySelectorAll('.certificate-filter').forEach(button => {
+            button.addEventListener('click', () => {
+                const selectedCategory = button.dataset.filter;
+
+                document.querySelectorAll('.certificate-filter').forEach(filterButton => {
+                    const isActive = filterButton === button;
+                    filterButton.classList.toggle('bg-salmon-500', isActive);
+                    filterButton.classList.toggle('text-white', isActive);
+                    filterButton.classList.toggle('bg-salmon-100', !isActive);
+                    filterButton.classList.toggle('text-salmon-700', !isActive);
+                    filterButton.setAttribute('aria-pressed', String(isActive));
+                });
+
+                certificateCards.forEach(card => {
+                    const isVisible = selectedCategory === 'all' || card.dataset.category === selectedCategory;
+                    card.classList.toggle('hidden', !isVisible);
+                    if (isVisible) {
+                        card.classList.add('revealed');
+                    }
+                });
+            });
+        });
+
+        // ===== CERTIFICATE IMAGE MODAL =====
+        function openCertModal(imgSrc, title, description) {
+            const modal = document.getElementById('certModal');
+            const modalImg = document.getElementById('certModalImg');
+            const modalTitle = document.getElementById('certModalTitle');
+            const modalDesc = document.getElementById('certModalDesc');
+            const certificate = certificateDetails[imgSrc.split('/').pop()];
+
+            modalImg.src = imgSrc;
+            modalTitle.textContent = certificate ? certificate.title : title;
+            modalDesc.textContent = certificate ? certificate.description : description;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCertModal() {
+            const modal = document.getElementById('certModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close cert modal on backdrop click
+        document.getElementById('certModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeCertModal();
+            }
+        });
+
+        // ===== IMAGE GALLERY MODAL =====
+        function openImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close image modal on backdrop click
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeImageModal();
+            }
+        });
+
+        // ===== 3RD YEAR JOURNEY IMAGE MODAL =====
+        function openJourneyModal(imgSrc, title, description, tag1, tag2) {
+            const modal = document.getElementById('journeyModal');
+            const modalImg = document.getElementById('journeyModalImg');
+            const modalTitle = document.getElementById('journeyModalTitle');
+            const modalDesc = document.getElementById('journeyModalDesc');
+            const modalTags = document.getElementById('journeyModalTags');
+
+            modalImg.src = imgSrc;
+            modalTitle.textContent = title;
+            modalDesc.textContent = description;
+            modalTags.innerHTML = `
+                <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">${tag1}</span>
+                <span class="text-[10px] px-2 py-0.5 bg-salmon-50 text-salmon-600 rounded font-semibold">${tag2}</span>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeJourneyModal() {
+            const modal = document.getElementById('journeyModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('journeyModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeJourneyModal();
+            }
+        });
+
+        // ===== FALLING PETALS =====
+        const petalsContainer = document.getElementById('petals-container');
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 6 + 8) + 's';
+            petal.style.animationDelay = Math.random() * 2 + 's';
+            petal.style.animation = `petal ${Math.random() * 6 + 8}s linear ${Math.random() * 2}s infinite`;
+            petal.style.width = (Math.random() * 8 + 8) + 'px';
+            petal.style.height = (Math.random() * 8 + 8) + 'px';
+            petal.style.opacity = Math.random() * 0.4 + 0.2;
+            petalsContainer.appendChild(petal);
+        }
+
+        // Create a few petals
+        for (let i = 0; i < 12; i++) {
+            createPetal();
+        }
+    </script>
+</body>
+</html>
